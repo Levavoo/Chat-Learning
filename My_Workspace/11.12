@@ -1,0 +1,493 @@
+notebook@B0335848:~/projects/digibro-monorepo$ source .gitlab/ci/scripts/release/promotion-changelog.sh
+notebook@B0335848:~/projects/digibro-monorepo$ format_data_changes "$(get_data_changes 3.65.4 3.75.3)"
+- geändert: 300 Rehabilitation
+- geändert: 501 Reha-Rente-Schwerbehinderte
+- geändert: 509 Wehrdienst
+- geändert: 510 Freiwilligendienst
+- neu: 604 Private-geförderte-Altersvorsorge
+
+echo $? # read error code
+
+P1.8 — Normalize ETL versions
+
+
+etl_version_to_tag() {
+    local version="$1"
+    echo "${version#v}"
+}
+
+
+P1.9 - Terieve ETL commits
+
+get_etl_commits() {
+    local old_version="$1"
+    local new_version="$2"
+    local old_tag new_tag
+     # Normalize both versions
+    old_tag=$(etl_version_to_tag "$old_version") || return 1
+    new_tag=$(etl_version_to_tag "$new_version") || return 1
+    # Retrieve commits between the tags
+    git log "$old_tag".."$new_tag" --format='%H %s' -- \
+    'backend/src/etl/' \
+    'backend/src/bm25_shared/'
+}
+
+The double dash separates Git references and options from pathspecs
+
+P2.1 — Retrieve actual GitLab API responses
+
+no token available
+
+notebook@B0335848:~/projects/digibro-monorepo$ [[ -n "${GL_TOKEN:-}" ]] && echo "Token available" || echo "Token unavailable"
+Token unavailable
+notebook@B0335848:~/projects/digibro-monorepo$ echo "$CI_PROJECT_ID"
+
+notebook@B0335848:~/projects/digibro-monorepo$ curl -sS --fail-with-body \
+    -H "PRIVATE-TOKEN: $GL_TOKEN" \
+    "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/repository/commits/e207b325e727436063ad9915480fcaa602ac6536/merge_requests"
+curl: (3) URL rejected: No host part in the URL
+
+P2.1 — Understanding GitLab API response structures
+
+separate data retrieval from data processing
+origin local or gitlab shall not matter
+
+The three response structures : #Gitlab documentation
+
+A. Repository comparison
+GET /projects/:id/repository/compare?from=3.75.1&to=3.75.3
+
+{
+  "commits": [
+    {
+      "id": "79d30e029aae4d06f6f3ee667e43c0027d15cc83",
+      "short_id": "79d30e02",
+      "title": "fix(broschures): restore documents"
+    },
+    {
+      "id": "a8b229e137f1bc470824cf86b3f3400d016ce343",
+      "short_id": "a8b229e1",
+      "title": "fix(ci): certificate renewal"
+    }
+  ],
+  "diffs": [],
+  "compare_timeout": false,
+  "compare_same_ref": false
+}
+
+B. Commit-to-MR association
+GET /projects/:id/repository/commits/:sha/merge_requests
+
+[
+  {
+    "id": 24581,
+    "iid": 1439,
+    "project_id": 100,
+    "title": "fix(broschures): restore documents",
+    "state": "merged",
+    "target_branch": "main",
+    "source_branch": "fix/broschures"
+  },
+  {
+    "id": 24582,
+    "iid": 1445,
+    "project_id": 100,
+    "title": "Example unmerged change",
+    "state": "opened",
+    "target_branch": "main",
+    "source_branch": "fix/example"
+  }
+]
+
+C. Commit diff
+GET /projects/:id/repository/commits/:sha/diff
+
+[
+  {
+    "old_path": "backend/src/etl/loader.py",
+    "new_path": "backend/src/etl/loader.py",
+    "new_file": false,
+    "renamed_file": false,
+    "deleted_file": false,
+    "diff": "Example diff content"
+  },
+  {
+    "old_path": "README.md",
+    "new_path": "README.md",
+    "new_file": false,
+    "renamed_file": false,
+    "deleted_file": false,
+    "diff": "Example diff content"
+  }
+]
+
+Create files: 
+mkdir -p .gitlab/ci/scripts/tests/release/fixtures/promotion-changelog
+touch .gitlab/ci/scripts/tests/release/fixtures/promotion-changelog/compare.json
+
+save variable path 
+
+fixture_dir=".gitlab/ci/scripts/tests/release/fixtures/promotion-changelog"
+
+A. Read and format the complete JSON:
+jq '.' "$fixture_dir/compare.json"
+
+
+B. Retrieve the commits array:
+jq '.commits' "$fixture_dir/compare.json"
+
+
+C. Iterate over the objects inside the array:
+jq '.commits[]' "$fixture_dir/compare.json"
+
+
+D. Retrieve only the commit hashes:
+jq -r '.commits[].id' "$fixture_dir/compare.json"
+
+
+E. Retrieve only the commit subjects:
+jq -r '.commits[].title' "$fixture_dir/compare.json"
+
+
+
+1. What is the difference between .commits and .commits[]?
+2. Why would .[] alone be insufficient for retrieving commits from the comparison response?
+3. What is the difference between id in the comparison response and iid in the MR response?
+4. What is the purpose of the -r option in jq?
+5. Why do we use fixtures instead of directly incorporating curl into our processing functions?
+
+1. Difference between .commits and .commits[]
+Consider this simplified API response:
+{
+  "commits": [
+    {
+      "id": "abc123",
+      "title": "fix: validation"
+    },
+    {
+      "id": "def456",
+      "title": "feat: logging"
+    }
+  ],
+  "compare_timeout": false
+}
+
+
+The response contains three structural levels:
+Root object
+
+commits — Array
+
+Object [0]
+
+id: "abc123"
+
+title: "fix: validation"
+
+Object [1]
+
+id: "def456"
+
+title: "feat: logging"
+
+
+
+compare_timeout: false
+
+
+- .commits retrieves the entire array as one value.
+- .commits[] iterates through the array and outputs each object individually.
+
+2.Python	jq
+data	.
+data["commits"]	.commits
+data["commits"][0]	.commits[0]
+for commit in data["commits"]	.commits[]
+data["commits"][0]["id"]	.commits[0].id
+
+3.Identifier	Example	Identifies
+Commit id	e207b325e727...	Git commit
+MR id	24581	Merge request across the GitLab instance
+MR iid	1401	Merge request within a project
+
+4. What does jq -r mean?
+The -r option stands for raw output.
+
+It does not convert values into strings. Instead, it prints string values without their JSON quotation marks and JSON escaping.
+
+P2.3 — Parse the comparison response
+
+String interpolation
+
+In jq, we can insert JSON values into strings using \(...):
+jq -r '.commits[] | "\(.id) \(.title)"' compare.json
+
+parse_compare_response() {
+    local response="$1" # not file path, but the actual JSON response string
+    printf '%s\n' "$response" |
+        jq -r '.commits[] | "\(.id) \(.title)"'
+}
+
+jq pipe vs. Bash pipe
+Both pipes follow a similar data-processing principle: the output of one operation becomes the input of another.
+
+The difference is what they transfer and where they operate.
+Property	Bash pipe	jq pipe
+Transfers	Byte streams	JSON values
+Connects	Commands	jq filters
+Execution	Shell pipeline	Within jq
+Example	grep ... \| sed ...	.commits[] \| .id
+
+notebook@B0335848:~/projects/digibro-monorepo$ parse_compare_response "$(cat "$fixture_dir/compare.json")"
+79d30e029aae4d06f6f3ee667e43c0027d15cc83 fix(broschures): restore documents
+a8b229e137f1bc470824cf86b3f3400d016ce343 fix(ci): certificate renewal
+ce6b7b2d1d82a4840f9c8e656c8eeecb24d5e5cd chore(version): 3.75.3 [skip ci]
+notebook@B0335848:~/projects/digibro-monorepo$ filter_bot_commits "$(parse_compare_response "$(cat "$fixture_dir/compare.json")")"
+79d30e029aae4d06f6f3ee667e43c0027d15cc83 fix(broschures): restore documents
+a8b229e137f1bc470824cf86b3f3400d016ce343 fix(ci): certificate renewal
+notebook@B0335848:~/projects/digibro-monorepo$ 
+
+P2.4 — Parse merge request responses
+
+parse_mr_response() {
+    local response="$1"
+    printf '%s\n' "$response" |
+        jq -r '.[] | select(.state == "merged") | "\(.iid) \(.title)"' || return 1
+}
+
+The select() function evaluates a condition. If the condition is true, the input value passes through. Otherwise, it produces no output for that value.
+
+P2.5 — Map commits to MRs
+
+Mocking broadly refers to substituting a real dependency with a controlled implementation during development or testing.
+
+In our case, the dependency is the GitLab API.
+Property	Simulated implementation	Real implementation
+Input	Commit SHA	Commit SHA
+Retrieval	cat	curl
+Data source	Local JSON file	GitLab server
+Output	JSON	JSON
+Authentication	None	Token
+Network access	No	Yes
+
+mock_get_commit_mrs() {
+    local sha="$1"
+    local fixture_dir="$2"
+
+    cat "$fixture_dir/merge_requests/${sha}.json"
+}
+
+P2.5.2 — Automatically map multiple commits to MRs
+
+notebook@B0335848:~/projects/digibro-monorepo$ response=$(cat "$fixture_dir/compare.json")
+
+commits=$(parse_compare_response "$response")
+
+filtered=$(filter_bot_commits "$commits")
+
+map_commits_to_mrs "$filtered" "$fixture_dir"
+1439 fix(broschures): restore documents
+1438 fix(ci): certificate renewal
+
+map_commits_to_mrs() {
+    local commits="$1"
+    local fixture_dir="$2"
+    local sha subject response
+    [[ -z "$commits" ]] && return 0
+
+    printf '%s\n' "$commits" |
+        while IFS=' ' read -r sha subject; do
+            response=$(mock_get_commit_mrs "$sha" "$fixture_dir") || return 1
+            # Step A: Retrieve JSON
+            parse_mr_response "$response" || return 1
+            # Step B: Parse JSON
+
+        done
+}
+
+# ============================================================
+# map_commits_to_mrs
+#
+# Purpose:
+#   Find associated merged MRs for an entire list of commits.
+#
+# Responsibility:
+#   Orchestrate the processing workflow by combining:
+#       1. Iteration over commits
+#       2. Retrieval of associated MR responses
+#       3. Parsing of each response
+#
+#   Does not implement retrieval or JSON parsing itself.
+#   Delegates these operations to specialized functions.
+#
+# Input:
+#   $1 - List of commits (SHA and subject, one per line)
+#   $2 - Directory containing JSON test fixtures
+#
+# Output:
+#   List of associated merged MR IIDs and titles.
+#   Duplicate MR entries may occur at this stage.
+#
+# Exit status:
+#   0 - Successful processing, including empty input
+#   1 - Retrieval or parsing failed
+# ============================================================
+
+map_commits_to_mrs() {
+    local commits="$1"
+    local fixture_dir="$2"
+    local sha subject response
+
+    # No commits to process
+    [[ -z "$commits" ]] && return 0
+
+    # Iterate through the commit list, one line at a time
+    printf '%s\n' "$commits" |
+        while IFS=' ' read -r sha subject; do
+
+            # Retrieve raw JSON for the current commit
+            response=$(mock_get_commit_mrs "$sha" "$fixture_dir") || return 1
+
+            # Extract merged MR IIDs and titles
+            parse_mr_response "$response" || return 1
+
+        done
+}
+
+P2.6 — Deduplicate MRs
+
+deduplicate_mrs() {
+    local mrs="$1"
+    local iid title
+    local -A seen=()
+
+    [[ -z "$mrs" ]] && return 0
+
+    printf '%s\n' "$mrs" |
+        while IFS=' ' read -r iid title; do
+            # Check whether the IID already exists in seen
+            if [[ -n "${seen[$iid]}" ]]; then
+                continue  # Skip duplicate entries
+            fi      
+            # Otherwise, add the IID to seen
+            seen["$iid"]=1  # Mark the IID as seen
+            # Print the IID and title
+            echo "$iid $title"
+        done
+}
+
+Associative arrays
+Associative arrays store values associated with user-defined keys, similar to Python dictionaries.
+Python
+mrs = {    "1438": "fix(ci)",    "1439": "fix(cdk)"}print(mrs["1438"])
+
+
+
+
+Bash
+declare -A mrs
+
+mrs[1438]="fix(ci)"
+mrs[1439]="fix(cdk)"
+
+echo "${mrs[1438]}"
+
+notebook@B0335848:~/projects/digibro-monorepo$ deduplicate_mrs "$(printf '%s\n' \
+    '1439 fix: restore documents' \
+    '1438 fix: certificate renewal' \
+    '1439 fix: restore documents' \
+    '1440 fix: registration domains')"
+1439 fix: restore documents
+1438 fix: certificate renewal
+1440 fix: registration domains
+
+Different meanings of -v
+You are remembering grep -v, which indeed inverts matching. However, command options and conditional operators are context-dependent.
+Syntax	Meaning
+grep -v	Invert matching
+[[ -v variable ]]	Check whether a variable is set
+[[ -n "$variable" ]]	Check whether a string is non-empty
+[[ -z "$variable" ]]	Check whether a string is empty
+
+
+P2.7 — Handle commits without associated MRs
+
+We must distinguish between a missing MR and a failed API request.
+API response	Interpretation	Action
+Array with merged MRs	Associated MRs found	Use MR information
+[] or no merged MRs	No qualifying MR found	Use commit subject
+API or parsing error	Information unavailable	Propagate failure
+
+response=$(cat "$fixture_dir/compare.json") recieved JSON
+
+commits=$(parse_compare_response "$response") JSON to string
+
+filtered=$(filter_bot_commits "$commits") get rid of bots commits
+
+map_commits_to_mrs "$filtered" "$fixture_dir" parse the $filtered, where we take first string in sha, and rest separated by " " as subject, calling mock_get_commit_mrs() for every sha extracted
+we check if outputs length >0 
+parsed=$(parse_mr_response "$response") || return 1
+if [[ -z "$parsed" ]]; then
+ if so it is directly pushed commit, no MR, we have to respect it and indicate it as well 
+
+ notebook@B0335848:~/projects/digibro-monorepo$ echo $response 
+{ "commits": [ { "id": "79d30e029aae4d06f6f3ee667e43c0027d15cc83", "short_id": "79d30e02", "title": "fix(broschures): restore documents" }, { "id": "a8b229e137f1bc470824cf86b3f3400d016ce343", "short_id": "a8b229e1", "title": "fix(ci): certificate renewal" }, { "id": "ce6b7b2d1d82a4840f9c8e656c8eeecb24d5e5cd", "short_id": "ce6b7b2d", "title": "chore(version): 3.75.3 [skip ci]" }, { "id": "1111111111111111111111111111111111111111", "short_id": "11111111", "title": "fix(example-no-mr): correct configuration" } ], "diffs": [], "compare_timeout": false, "compare_same_ref": false }
+notebook@B0335848:~/projects/digibro-monorepo$ commits=$(parse_compare_response "$response")
+notebook@B0335848:~/projects/digibro-monorepo$ echo $commits 
+79d30e029aae4d06f6f3ee667e43c0027d15cc83 fix(broschures): restore documents a8b229e137f1bc470824cf86b3f3400d016ce343 fix(ci): certificate renewal ce6b7b2d1d82a4840f9c8e656c8eeecb24d5e5cd chore(version): 3.75.3 [skip ci] 1111111111111111111111111111111111111111 fix(example-no-mr): correct configuration
+notebook@B0335848:~/projects/digibro-monorepo$ filtered=$(filter_bot_commits "$commits")
+notebook@B0335848:~/projects/digibro-monorepo$ echo $filtered 
+79d30e029aae4d06f6f3ee667e43c0027d15cc83 fix(broschures): restore documents a8b229e137f1bc470824cf86b3f3400d016ce343 fix(ci): certificate renewal 1111111111111111111111111111111111111111 fix(example-no-mr): correct configuration
+notebook@B0335848:~/projects/digibro-monorepo$ 
+map_commits_to_mrs "$filtered" "$fixture_dir" 
+1439 fix(broschures): restore documents
+1438 fix(ci): certificate renewal
+1111111111111111111111111111111111111111 fix(example-no-mr): correct configuration
+notebook@B0335848:~/projects/digibro-monorepo$ 
+
+
+map_commits_to_mrs() {
+    local commits="$1"
+    local fixture_dir="$2"
+    local sha subject response
+
+    # No commits to process
+    [[ -z "$commits" ]] && return 0
+
+    # Iterate through the commit list, one line at a time
+    printf '%s\n' "$commits" |
+        while IFS=' ' read -r sha subject; do
+
+            # Retrieve raw JSON for the current commit
+            response=$(mock_get_commit_mrs "$sha" "$fixture_dir") || return 1
+
+            # Extract merged MR IIDs and titles
+            parsed=$(parse_mr_response "$response") || return 1
+            if [[ -z "$parsed" ]]; then
+                printf '%s %s\n' "$sha" "$subject"
+                # Output a COMMIT record
+
+            else
+                while IFS=' ' read -r iid title; do
+                    printf '%s %s\n' "$iid" "$title"
+                done <<< "$parsed"
+                # Iterate through the parsed MR entries
+                # Output each as an MR record
+
+            fi
+        done
+}
+
+test : 
+response=$(cat "$fixture_dir/compare.json")
+commits=$(parse_compare_response "$response")
+filtered=$(filter_bot_commits "$commits")
+mapped=$(map_commits_to_mrs "$filtered" "$fixture_dir")
+
+echo "$mapped"
+
+question : say we got another commit in our responce that is acting as git log : aaaaaaaaa....
+and this commit is associated with 2 merged MR requests, it will as well be shown by our function, does it mean both MRs are relevant for current Promotion ( if we say it is all in promotion context where we get log between promotion versions )
+
+answer no they are not relevant 
+suggestion : filter by target branch

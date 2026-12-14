@@ -1,0 +1,292 @@
+P0.6 — Understanding the existing promotion script
+P0.1 — Git tags and release versions
+
+P0.2 — Git references and repository architecture
+
+P0.3 — Commit ranges and git log
+
+P0.4 — File comparisons and git diff
+
+P0.5 — Relationship between commits and MRs
+
+P0.6 — Existing promotion script --- here we are
+
+
+5 of 6 theoretical topics completed
+We have reached the final theoretical step before developing our local prototype.
+
+Rather than learning Bash through unrelated examples, we will examine the actual code from your attached promote-mr.sh and understand the language concepts as they appear.
+
+why in promote-mr :
+  local from_env="$1"
+  local to_env="$2" new_version="$3"
+  # _promote_mr_promo_branch and _promote_mr_iid_file are intentionally non-local
+  # so the EXIT trap can read them.
+  _promote_mr_promo_branch="$4"
+  local smoke_test="${5:-false}"
+  local data_artifact_version="${6:-}"
+  local etl_version="${7:-}"
+
+versions are manually called ? i thought cocogitto is responsible for versioning
+Answer called over pipeline job, new question : how versioning are actually assigned ? what is the versioning logic and which process is responsible 
+
+P1 — Local implementation
+We can now begin writing the actual feature, starting with small, independently verifiable operations.
+Local implementation roadmap
+
+0/9
+[ ] P1.1 — Read a pin file from a specified Git reference -- here we are
+[ ] P1.2 — Extract the three version values
+[ ] P1.3 — Compare application tags
+[ ] P1.4 — Exclude bot commits
+[ ] P1.5 — Convert data artifact versions into Git tags
+[ ] P1.6 — Retrieve changed XML and Markdown files
+[ ] P1.7 — Extract document numbers and titles
+[ ] P1.8 — Convert ETL versions into Git tags
+[ ] P1.9 — Retrieve commits affecting ETL paths
+
+read_pin() {
+        # Construct the path to version.yaml
+
+        # Retrieve the file using git show
+    local ref="$1"
+    local stage="$2"
+    git show "${ref}:deployments/${stage}/version.yaml"
+}
+
+notebook@B0335848:~/projects/digibro-monorepo$ source .gitlab/ci/scripts/release/promotion-changelog.sh
+notebook@B0335848:~/projects/digibro-monorepo$ read_pin "origin/main" "prod"
+
+[ ] P1.2 — Extract the three version values -- now here
+
+get_pin_value() {
+    # Select the line containing the requested key
+
+    # Remove the key and colon
+
+    # Remove whitespace
+    local pin="$1"
+    local key="$2"
+    echo "$pin" | 
+        grep "^${key}:" | 
+        sed "s/^${key}://" | 
+        tr -d '[:space:]'
+}
+
+Expression	Expands to
+$1	First positional argument
+$key	Value of the variable key
+$?	Exit status of the most recent command or pipeline
+$#	Number of positional arguments
+${PIPESTATUS[@]}	Individual exit statuses of the most recent foreground pipeline
+
+Validation: 
+get_pin_value() {
+    local pin="$1"
+    local key="$2"
+    local value
+
+    value=$(echo "$pin" |
+        grep "^${key}:" |
+        sed "s/^${key}://" |
+        tr -d '[:space:]')
+
+    if [[ -z "$value" ]]; then
+        echo "Missing pin value: $key" >&2
+        return 1
+    fi
+
+    printf '%s\n' "$value"
+}
+it onlyprevents the empty output? does nothing to validate the input right? like ot does not care what we suply as a version, so if i type 4.0.0 it will take it, simply get the empty value and that will treigger stderr?
+YES
+This only checks whether the extracted value contains anything.
+
+[ ] P1.3 — Compare application tags --here now
+
+git log 3.75.1..3.75.3 --oneline
+
+
+However, --oneline provides abbreviated commit hashes. Since we will later use these hashes for GitLab API requests, we want the complete identifiers.
+
+Git allows us to customize its output using --format.
+git log 3.75.1..3.75.3 --format='%H %s'
+
+
+Formatting placeholders
+Placeholder	Description
+%H	Complete commit hash
+%h	Abbreviated commit hash
+%s	Commit subject
+%an	Author name
+%ae	Author email
+%ad	Author date
+%ai	Author date in ISO-like format
+%b	Commit message body
+
+
+We use %H to obtain an unambiguous commit identifier for subsequent API requests.
+
+[ ] P1.4 — Exclude bot commits -- here now
+
+filter_bot_commits() {
+    local commits="$1"
+    echo "$commits" | grep -vE '^[0-9a-f]+ chore\((version|deploy)\):'
+}
+
+filter_bot_commits "abc123 chore(version): 3.75.3"
+echo $?
+
+
+Expected exit code:
+1
+
+
+However, this is a successful filtering operation from our business logic perspective. There simply are no relevant commits.
+
+grep distinguishes between three outcomes:
+Exit code	Meaning	Our interpretation
+0	Matching lines found	Success
+1	No matching lines found	Success, empty result
+2	Error	Failure
+
+filter_bot_commits() {
+    local commits="$1"
+    local status=0
+
+    [[ -z "$commits" ]] && return 0
+
+    printf '%s\n' "$commits" |
+        grep -vE '^[0-9a-f]+ chore\((version|deploy)\):' ||
+        status=$?
+
+    if [[ "$status" -eq 1 ]]; then
+        return 0
+    fi
+
+    return "$status"
+}
+[[ -z "$commits" ]] # -z checks if zero length
+
+[ ] P1.5 — Convert data artifact versions into Git tags
+
+data_version_to_tag() {
+    local version="$1"
+    local tag=${version%-data.*}
+    echo "${tag#v}"
+    # Remove the leading v
+
+    # Remove the data suffix
+
+    # Print the resulting Git tag
+}
+
+not sed bc its external  programm
+
+[ ] P1.6 — Retrieve changed XML and Markdown files
+
+get_data_changes() {
+    local old_version="$1"
+    local new_version="$2"
+    local old_tag new_tag
+
+    old_tag=$(data_version_to_tag "$old_version") || return 1
+    new_tag=$(data_version_to_tag "$new_version") || return 1
+
+    git -c core.quotePath=false diff --name-status \
+        "$old_tag" "$new_tag" -- \
+        'cdk/seed-data/source/*.xml' \
+        'cdk/seed-data/source/*.md'
+}
+
+Notice $() for function and ${} for variable
+
+Purpose of --
+The double dash separates Git references and options from file paths.
+
+quotation marks decide if bash or git resolves wildcard and we want Git to resolve it bc some files might be untracked locally
+
+[ ] P1.7.1 — Extract document numbers and titles
+extract_document_name() {
+    local path="$1"
+    echo "${path##*/}" |
+    cut -d '_' -f 1-2
+
+    # Remove the directory path
+
+    # Extract the document number
+
+    # Extract the document title
+
+    # Print the number and title together
+}
+
+Shortest matching prefix — ${path#*/}
+cdk/
+
+seed-data/source/document.xml
+
+Longest matching prefix — ${path##*/}
+cdk/seed-data/source/
+
+document.xml
+
+The * matches characters, and / defines the end of our prefix. Suffix??
+
+Command	Output for 509_Wehrdienst_DE_22-Aufl
+cut -d '_' -f 1	509
+cut -d '_' -f 2	Wehrdienst
+cut -d '_' -f 1-2	509_Wehrdienst
+cut -d '_' -f 2-3	Wehrdienst_DE
+cut -d '_' -f 2-	Wehrdienst_DE_22-Aufl
+
+[ ] P1.7.2 — Translate Git change statuses
+
+translate_status() {
+    local status="${1:-}"
+    case "$status" in
+        A) echo "neu" ;;
+        M) echo "geändert" ;;
+        D) echo "entfernt" ;;
+        *) echo "unbekannt ($status)" >&2; return 1 ;;
+    esac
+}
+local status="${1:-}"
+
+
+This protects the function against missing arguments when set -u is enabled. Otherwise, accessing an unset $1 could trigger a Bash error before reaching our default case branch.??
+
+[ ] P1.7.3 — Translate Git change statuses
+
+format_data_changes() {
+    local changes="$1"
+    local status path
+    local label document
+
+    printf '%s\n' "$changes" |
+        while IFS=$'\t' read -r status path; do
+
+            # Translate the status
+            case "$status" in
+                A) label=$"neu" ;;
+                M) label=$"geändert" ;;
+                D) label=$"entfernt" ;;
+                *) echo "unbekannt ($status)" >&2; return 1 ;;
+            esac
+            # Extract the document name
+            document=$(echo "${path##*/}" |
+            cut -d '_' -f 1-2 |
+            tr '_' ' ')
+            # Print the formatted Markdown line
+            printf -- '- %s: %s\n' "$label" "$document"
+
+
+        done
+}
+
+notebook@B0335848:~/projects/digibro-monorepo$ format_data_changes "$(get_data_changes 3.65.4 3.75.3)"
+- geändert: 300 Rehabilitation
+- geändert: 501 Reha-Rente-Schwerbehinderte
+- geändert: 509 Wehrdienst
+- geändert: 510 Freiwilligendienst
+- neu: 604 Private-geförderte-Altersvorsorge
