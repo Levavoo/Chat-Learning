@@ -10,7 +10,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 
 **Workflow:** When adding a new term, add it to both files in the same change. Write a concise classified definition in [[Glossary]], then add the same title here. Use detailed learnpapers for deeper study. Never include private system details.
 
-**Entries:** 347. Both files are intentionally synchronized.
+**Entries:** 358. Both files are intentionally synchronized.
 
 ## A
 
@@ -70,6 +70,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 ## B
 
 - [x] Backend orchestrator
+- [x] Bash
 - [x] Batch processing
 - [x] Batching
 - [x] BatchSpanProcessor
@@ -103,6 +104,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Cloud region
 - [x] Cocogitto
 - [x] Cold start
+- [x] Command substitution
 - [x] Commit
 - [x] Commit-msg hook
 - [x] Concurrency
@@ -148,6 +150,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] ETL (Extract, Transform, Load)
 - [x] Event notification
 - [x] Event-driven architecture
+- [x] Exit status
 - [x] Exponential backoff
 
 ## F
@@ -158,6 +161,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Feature branch
 - [x] Feedback correlation
 - [x] Fetch (git fetch)
+- [x] Fixture
 - [x] Fork (GitHub)
 - [x] Forward engineering
 - [x] Foundation model
@@ -176,6 +180,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] GitLab Runner
 - [x] GitOps
 - [x] Glossary enrichment
+- [x] grep
 - [x] Guardrail
 - [x] Guardrail agent
 
@@ -198,6 +203,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] IAM trust policy
 - [x] ID token
 - [x] Identity provider (IdP)
+- [x] IFS (Internal Field Separator)
 - [x] Inbound traffic
 - [x] Index (Git staging area)
 - [x] Infrastructure
@@ -215,6 +221,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Jasmine
 - [x] Jest
 - [x] Job template
+- [x] jq
 - [x] JSON
 - [x] JSON Web Token (JWT)
 
@@ -294,6 +301,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] PEP 8
 - [x] Performance percentile (p95)
 - [x] PII (Personally Identifiable Information)
+- [x] Pipe
 - [x] Pipeline
 - [x] Pipeline stage
 - [x] PostgreSQL
@@ -301,6 +309,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Precision (retrieval)
 - [x] Private subnet
 - [x] Process
+- [x] Process substitution
 - [x] Prompt injection
 - [x] Prompt template
 - [x] Provider (IaC)
@@ -371,6 +380,8 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Source citation
 - [x] Squash merge
 - [x] Staging area
+- [x] Standard input
+- [x] Standard output
 - [x] Stateful application
 - [x] Stateful filtering
 - [x] Stateless application

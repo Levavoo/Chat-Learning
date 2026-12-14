@@ -1,0 +1,16 @@
+{
+  "commits": [
+    {
+      "id": "a1",
+      "title": "fix: keep spaces"
+    },
+    {
+      "id": "b2",
+      "title": "docs: explain paths"
+    },
+    {
+      "id": "c3",
+      "title": "chore(version): 1.2.0"
+    }
+  ]
+}
