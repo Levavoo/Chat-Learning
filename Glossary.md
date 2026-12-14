@@ -10,7 +10,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 
 **Workflow:** Add or update the entry here and its checkbox in [[Terms]] together. Checkbox completion means a definition is present, not that you have mastered the topic. Alias names such as CloudWatch / AWS CloudWatch have been consolidated to prevent duplicates.
 
-**Entries:** 347.
+**Entries:** 358.
 
 ## A
 
@@ -70,6 +70,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 ## B
 
 - **Backend orchestrator — architecture component:** Coordinates server-side calls to services, tools and data stores.
+- **Bash — shell language:** A shell that runs commands and supports scripts with variables, decisions and loops. See [[Bash/README|Bash]].
 - **Batch processing — execution model:** Processes a collected set of records or tasks as a job, rather than handling each as an interactive user request; common on mainframes and other platforms.
 - **Batching — concept:** Processing a group of items together instead of one at a time.
 - **BatchSpanProcessor — library component:** OpenTelemetry component batching spans before export.
@@ -103,6 +104,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Cloud region — cloud concept:** Geographic area where cloud services run.
 - **Cocogitto — tool:** Utility supporting Conventional Commits and version workflows.
 - **Cold start — execution concept:** Startup delay while initializing a new execution environment.
+- **Command substitution — shell concept:** Capturing a command’s standard output as text with `$(...)`, removing trailing newlines.
 - **Commit — concept:** A recorded snapshot of a project with metadata and parent references.
 - **Commit-msg hook — Git mechanism:** A local Git hook that can inspect or reject a proposed commit message.
 - **Concurrency — execution concept:** Overlapping progress of multiple tasks, not necessarily parallel execution.
@@ -148,6 +150,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **ETL (Extract, Transform, Load) — data engineering process:** Extract data, transform it and load a target system.
 - **Event notification — architecture concept:** Message signaling that something occurred.
 - **Event-driven architecture — architecture style:** Components react to emitted events.
+- **Exit status — process concept:** A number returned by a command. Shells interpret zero as success and other values according to the command.
 - **Exponential backoff — retry strategy:** Increase retry delays progressively, often with jitter.
 
 ## F
@@ -158,6 +161,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Feature branch — concept:** A branch for developing changes separately before integration.
 - **Feedback correlation — observability concept:** Link user feedback to its original request or trace.
 - **Fetch (git fetch) — command:** Download commits and update remote-tracking references without merging the current branch.
+- **Fixture — testing concept:** Known input or setup used to repeat a test, such as a saved JSON response.
 - **Fork (GitHub) — feature:** A separate GitHub repository derived from another repository, often under another owner.
 - **Forward engineering — process:** Build or implement a system or database from a model, design or specification.
 - **Foundation model — AI concept:** Broadly pretrained model adaptable to many downstream tasks.
@@ -176,6 +180,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **GitLab Runner — DevOps tool:** Agent executing configured GitLab pipeline jobs.
 - **GitOps — operations practice:** Managing desired system state using version-controlled declarations.
 - **Glossary enrichment — documentation process:** Adding clearer terminology definitions and context.
+- **grep — command:** Prints input lines selected by a pattern. The `-v` option reverses the selection.
 - **Guardrail — concept:** A control intended to restrict or check unsafe or unwanted system behavior.
 - **Guardrail agent — AI architecture concept:** Component checking or constraining agent actions and outputs.
 
@@ -198,6 +203,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **IAM trust policy — AWS security policy:** Policy specifying who can assume a role.
 - **ID token — identity concept:** A signed token carrying claims about an authenticated identity for an intended audience. It is distinct from an API access token and from AWS temporary credentials.
 - **Identity provider (IdP) — security component:** Authenticates identities and provides identity assertions.
+- **IFS (Internal Field Separator) — shell variable:** Characters Bash uses for field splitting, including when `read` assigns input to variables.
 - **Inbound traffic — network concept:** Traffic arriving at the resource or boundary being considered. Always specify the perspective, such as a backend network interface.
 - **Index (Git staging area) — concept:** Git's intermediate record of content selected for the next commit.
 - **Infrastructure — computing concept:** Compute, storage, networking, and supporting services that allow applications to operate; it can include physical, virtual, and managed resources.
@@ -215,6 +221,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Jasmine — testing framework:** JavaScript behavior-driven testing framework.
 - **Jest — testing framework:** JavaScript and TypeScript testing framework.
 - **Job template — CI configuration concept:** Reusable job settings inherited by other job definitions.
+- **jq — command-line tool:** Reads JSON and applies filters to extract or transform values. See [[Jq/README|jq]].
 - **JSON — data format:** Text notation for objects, arrays and primitive values.
 - **JSON Web Token (JWT) — token format:** Compact claims representation that may be signed or encrypted.
 
@@ -294,6 +301,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **PEP 8 — standard/concept:** Python's style guide for code formatting conventions.
 - **Performance percentile (p95) — performance metric:** Value at or below which about 95 percent of observations lie.
 - **PII (Personally Identifiable Information) — privacy concept:** Information that can identify an individual.
+- **Pipe — shell concept:** A connection that carries one command’s standard output to another command’s standard input.
 - **Pipeline — automation concept:** Series of automated build, data or processing stages.
 - **Pipeline stage — CI concept:** A named group of jobs in a pipeline; its scheduling semantics depend on the platform.
 - **PostgreSQL — database:** Open-source relational database.
@@ -301,6 +309,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Precision (retrieval) — retrieval metric:** Proportion of returned items that are relevant.
 - **Private subnet — cloud network concept:** Subnet without a direct internet gateway route.
 - **Process — operating-system concept:** A running instance of a program with execution state and resources managed by the operating system.
+- **Process substitution — shell concept:** A Bash feature that lets a command use another command’s input or output through a file-like path.
 - **Prompt injection — AI security attack:** Untrusted text trying to override an AI application's instructions.
 - **Prompt template — AI development concept:** Reusable prompt with fields populated from context.
 - **Provider (IaC) — plugin concept:** A plugin through which Terraform or OpenTofu reads and manages resource types using a platform's APIs, such as AWS APIs.
@@ -371,6 +380,8 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Source citation — documentation concept:** Reference identifying the original source of information.
 - **Squash merge — operation:** Combine multiple changes into one new commit in the target branch.
 - **Staging area — concept:** The contents selected for the next Git commit, also called the index.
+- **Standard input — process concept:** The default input stream a program can read from, often a keyboard, file or pipe.
+- **Standard output — process concept:** The default stream a program writes results to, often a terminal, file or pipe.
 - **Stateful application — application design concept:** Retains interaction-specific state between requests, for example in process memory. This is different from a firewall tracking network connections.
 - **Stateful filtering — network security concept:** Uses tracked connection state when evaluating traffic, allowing responses to permitted connections without separate reverse-direction permission rules.
 - **Stateless application — application design concept:** Can handle a request without relying on interaction-specific state retained in that particular instance from previous requests. It can still use a database or external session store.

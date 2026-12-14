@@ -1,0 +1,40 @@
+[
+  {
+    "sha": "a1",
+    "mrs": [
+      {
+        "iid": 17,
+        "state": "merged",
+        "target_branch": "main",
+        "title": "Handle input"
+      },
+      {
+        "iid": 20,
+        "state": "merged",
+        "target_branch": "release",
+        "title": "Backport"
+      }
+    ]
+  },
+  {
+    "sha": "b2",
+    "mrs": [
+      {
+        "iid": 17,
+        "state": "merged",
+        "target_branch": "main",
+        "title": "Handle input"
+      },
+      {
+        "iid": 18,
+        "state": "opened",
+        "target_branch": "main",
+        "title": "Draft"
+      }
+    ]
+  },
+  {
+    "sha": "c3",
+    "mrs": []
+  }
+]
