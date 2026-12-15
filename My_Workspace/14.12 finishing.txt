@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+
+
+This line is called a shebang. It tells the operating system which interpreter should execute the script when it is launched directly.
+
+Shebang	Behaviour
+#!/bin/bash	Uses Bash at a fixed filesystem location
+#!/usr/bin/env bash	Finds Bash through the PATH environment variable
+#!/bin/sh	Uses the system's sh interpreter
+#!/usr/bin/env python3	Finds and uses the Python 3 interpreter
+
+Three ways to execute a Bash script
+This distinction is particularly relevant to our project.
+Command	Interpreter selection	Execution environment
+./script.sh	Shebang	Separate process
+bash script.sh	Explicitly Bash	Separate process
+source script.sh	Current shell	Current shell
+
+P4.1 — Bats fundamentals
+
+Anatomy of a Bats test file
+A basic .bats file consists of the following elements:
+Element	Responsibility
+Shebang	Specifies the interpreter
+setup()	Prepares the environment before each test
+@test	Defines an individual test case
+run	Executes a command and captures its result
+Assertions	Verify expected behaviour
+teardown()	Cleans up after each test, if needed
+
+. Knowledge check
+1. Why do we use source inside setup()?
+2. How often is setup() executed if we have 20 tests?
+3. What is the difference between $status and $output?
+4. Why do we use -eq for the status but = for the output?
+5. What happens if an assertion evaluates to false?
+6. Why do we use $BATS_TEST_DIRNAME instead of a path relative to our current working directory?
+
+P4.2 — Unit tests: normalization and formatting
+
+1. Test strategy
+A good test suite covers more than successful execution.
+Test category	Purpose	Example
+Normal case	Verify expected behaviour	Normalize a version
+Edge case	Verify unusual but valid input	Empty commit list
+Error case	Verify failure handling	Unsupported document status
+
+
+create temporary repo and delete after tests
+create own json fixtures 
+
+
+. Current execution options
+Method	Version source	Limitation
+bash promotion-changelog.sh	Committed pin files	Matching fixtures required
+generate_changelog()	Explicit version arguments	Matching fixtures required
+Bats tests	Controlled test repository	Synthetic test data

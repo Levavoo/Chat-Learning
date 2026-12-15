@@ -491,3 +491,7 @@ and this commit is associated with 2 merged MR requests, it will as well be show
 
 answer no they are not relevant 
 suggestion : filter by target branch
+
+jq -r '.[] |
+    select(.state == "merged" and .target_branch == "main") |
+    "\(.iid) \(.title)"'

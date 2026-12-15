@@ -38,5 +38,9 @@ git log	Shows commit history, newest first
 --decorate	Shows branch names, tags, and HEAD next to commits
 -8	Limits the output to 8 commits
 
+git log --oneline main..origin/main
+-show changes on origin
+
+
 
 git pull --ff-only origin main
