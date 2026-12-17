@@ -10,7 +10,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 
 **Workflow:** When adding a new term, add it to both files in the same change. Write a concise classified definition in [[Glossary]], then add the same title here. Use detailed learnpapers for deeper study. Never include private system details.
 
-**Entries:** 358. Both files are intentionally synchronized.
+**Entries:** 362. Both files are intentionally synchronized.
 
 ## A
 
@@ -213,6 +213,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Infrastructure plan
 - [x] Infrastructure state
 - [x] Integration test
+- [x] Interpreter
 - [x] Internet gateway
 - [x] IP-based rate limiting
 
@@ -372,6 +373,8 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Session isolation
 - [x] Session persistence
 - [x] Session storage
+- [x] Shebang
+- [x] Shell
 - [x] ShellCheck
 - [x] Single Page Application (SPA)
 - [x] Smoke test
@@ -395,6 +398,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 ## T
 
 - [x] Technical debt
+- [x] Terminal
 - [x] Terraform
 - [x] Test coverage
 - [x] Test pyramid

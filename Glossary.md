@@ -10,7 +10,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 
 **Workflow:** Add or update the entry here and its checkbox in [[Terms]] together. Checkbox completion means a definition is present, not that you have mastered the topic. Alias names such as CloudWatch / AWS CloudWatch have been consolidated to prevent duplicates.
 
-**Entries:** 358.
+**Entries:** 362.
 
 ## A
 
@@ -70,7 +70,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 ## B
 
 - **Backend orchestrator — architecture component:** Coordinates server-side calls to services, tools and data stores.
-- **Bash — shell language:** A shell that runs commands and supports scripts with variables, decisions and loops. See [[Bash/README|Bash]].
+- **Bash — shell and scripting language:** The Bourne Again Shell interprets commands interactively and runs scripts with variables, decisions and loops. See [[Bash/README|Bash]].
 - **Batch processing — execution model:** Processes a collected set of records or tasks as a job, rather than handling each as an interactive user request; common on mainframes and other platforms.
 - **Batching — concept:** Processing a group of items together instead of one at a time.
 - **BatchSpanProcessor — library component:** OpenTelemetry component batching spans before export.
@@ -213,6 +213,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Infrastructure plan — IaC operation:** Previews proposed resource changes before applying them. Planning may read live resources but does not execute the proposed provisioning changes.
 - **Infrastructure state — IaC concept:** A tool's record mapping configuration to managed resources and their attributes. Terraform/OpenTofu use it during planning and updates; it may contain sensitive data.
 - **Integration test — testing concept:** Check interactions between multiple components.
+- **Interpreter — program:** Reads and runs instructions written in a language. Bash interprets shell commands.
 - **Internet gateway — AWS networking component:** Connects a VPC to the internet. Routes, addressing, and traffic rules also determine whether a particular resource is reachable.
 - **IP-based rate limiting — security control:** Limit requests according to source IP.
 
@@ -372,6 +373,8 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Session isolation — security concept:** Keep sessions and their data separated between users.
 - **Session persistence — application concept:** Maintain session state across requests or restarts.
 - **Session storage — data concept:** Storage containing session-related information.
+- **Shebang — script directive:** A first line starting with `#!` that tells Linux which interpreter to start when executing a script directly.
+- **Shell — program:** Interprets commands and starts other programs. Bash, Dash and PowerShell are examples. See [[Bash/00-shell-and-bash]].
 - **ShellCheck — linting tool:** Static analysis for shell scripts.
 - **Single Page Application (SPA) — web architecture:** Browser app that updates views without full navigation reloads.
 - **Smoke test — testing concept:** Quick checks that the core application runs.
@@ -395,6 +398,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 ## T
 
 - **Technical debt — engineering concept:** Future maintenance cost from design or implementation shortcuts.
+- **Terminal — interface:** Displays text output and passes input to a running program, often a shell.
 - **Terraform — IaC tool:** HashiCorp's tool for defining desired infrastructure and managing resources through providers, plans, and state. It is not restricted to AWS; OpenTofu is a related but separate project.
 - **Test coverage — testing metric:** Measurement of code exercised by tests; it does not prove that results were asserted correctly.
 - **Test pyramid — testing strategy:** Prefer many fast unit tests and fewer broad integration and UI tests.
