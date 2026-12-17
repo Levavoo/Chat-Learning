@@ -10,7 +10,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 
 **Workflow:** When adding a new term, add it to both files in the same change. Write a concise classified definition in [[Glossary]], then add the same title here. Use detailed learnpapers for deeper study. Never include private system details.
 
-**Entries:** 362. Both files are intentionally synchronized.
+**Entries:** 365. Both files are intentionally synchronized.
 
 ## A
 
@@ -74,6 +74,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Batch processing
 - [x] Batching
 - [x] BatchSpanProcessor
+- [x] Bats (Bash Automated Testing System)
 - [x] BM25
 - [x] Bootstrap infrastructure
 - [x] Bot control
@@ -341,6 +342,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] Recall (retrieval)
 - [x] Redis
 - [x] Regex (regular expression)
+- [x] Regression testing
 - [x] Remote (Git)
 - [x] Remote state backend
 - [x] Remote-tracking branch
@@ -364,6 +366,7 @@ This is the alphabetical **term index and study checklist**. Every item here has
 - [x] S3 static website hosting
 - [x] Security group
 - [x] Semantic versioning (SemVer)
+- [x] Separation of concerns
 - [x] Server
 - [x] Serverless
 - [x] Serverless microservices

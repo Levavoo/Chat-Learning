@@ -21,7 +21,7 @@ I wanted a reviewer to see what would change in a promotion without opening ever
 
 ## My daily reference
 
-[WSL workflow](Workflow.md) · [What is a shell?](../Bash/00-shell-and-bash.md) · [Bash, source and export](../Bash/06-running-shell-scripts.md)
+[WSL workflow](Workflow.md) · [What is a shell?](../Bash/00-shell-and-bash.md) · [Bash, source and export](../Bash/06-running-shell-scripts.md) · [Why .sh and .bats?](../Bash/07-bash-and-bats.md)
 
 ## Working material
 

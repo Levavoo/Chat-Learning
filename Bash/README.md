@@ -20,6 +20,7 @@ Use Bash in WSL Ubuntu. Run the examples from the root of this checkout. The Git
 - [04 · Filter release commits and count the remaining lines](04-pipes-grep-and-counts.md)
 - [05 · From two Git versions to a change list](05-git-inputs.md)
 - [06 · Running, sourcing and exporting](06-running-shell-scripts.md)
+- [07 · Why separate .sh and .bats files?](07-bash-and-bats.md)
 
 ## Quick lookup
 

@@ -10,7 +10,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 
 **Workflow:** Add or update the entry here and its checkbox in [[Terms]] together. Checkbox completion means a definition is present, not that you have mastered the topic. Alias names such as CloudWatch / AWS CloudWatch have been consolidated to prevent duplicates.
 
-**Entries:** 362.
+**Entries:** 365.
 
 ## A
 
@@ -74,6 +74,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Batch processing — execution model:** Processes a collected set of records or tasks as a job, rather than handling each as an interactive user request; common on mainframes and other platforms.
 - **Batching — concept:** Processing a group of items together instead of one at a time.
 - **BatchSpanProcessor — library component:** OpenTelemetry component batching spans before export.
+- **Bats (Bash Automated Testing System) — testing framework:** Runs Bash tests that check command results, including output and exit status. See [[Bash/07-bash-and-bats]].
 - **BM25 — retrieval algorithm:** Ranks documents for a text query using term frequency, term rarity, and document-length normalization. It is a keyword-based algorithm, not an AWS service or an embedding model.
 - **Bootstrap infrastructure — infrastructure concept:** Initial resources needed to deploy further infrastructure.
 - **Bot control — security concept:** Detection or restriction of automated traffic.
@@ -341,6 +342,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **Recall (retrieval) — retrieval metric:** Proportion of relevant items that were retrieved.
 - **Redis — data store:** In-memory data structure server for caching and more.
 - **Regex (regular expression) — text processing concept:** Pattern language for searching and replacing text.
+- **Regression testing — testing practice:** Rerunning checks after a change to find behaviour that used to work and has broken.
 - **Remote (Git) — concept:** A named connection to another repository; origin is a conventional name.
 - **Remote state backend — IaC configuration concept:** A configured remote location and mechanism for storing infrastructure state. Access controls and supported locking help a team coordinate state operations.
 - **Remote-tracking branch — concept:** A local record of the last fetched remote branch position, such as origin/main.
@@ -364,6 +366,7 @@ An alphabetical reference for technical vocabulary. Each entry uses **Term — c
 - **S3 static website hosting — AWS feature:** Serves stored website objects such as HTML, CSS, JavaScript, and images. JavaScript can run in the browser, but S3 does not execute backend Python or PHP. The S3 website endpoint itself does not support HTTPS; HTTPS delivery needs a service such as CloudFront with an appropriate origin setup.
 - **Security group — AWS network control:** Stateful allow rules for supported resources through associated network interfaces. Response traffic for tracked allowed connections is automatically permitted; security groups have no explicit deny rules.
 - **Semantic versioning (SemVer) — versioning convention:** Major-minor-patch software versioning rules.
+- **Separation of concerns — design principle:** Give different responsibilities distinct places in the code so each can be understood and changed independently.
 - **Server — computing concept:** Software providing a service to clients, or the physical/virtual machine hosting such software. Clarify which meaning is intended; one machine can run many server processes.
 - **Serverless — execution model:** The provider provisions and manages underlying servers while the team configures and operates its workload. Servers still exist; the term does not mean every request uses a new machine or that the team has no operational responsibilities.
 - **Serverless microservices — architecture style:** Independently deployed services running on managed serverless infrastructure.
