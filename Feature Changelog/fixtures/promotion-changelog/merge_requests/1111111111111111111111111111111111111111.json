@@ -1,0 +1,14 @@
+[
+  {
+    "iid": 1438,
+    "title": "fix(ci): Aussteller in cert-renew mit ACM-Organisation vergleichen",
+    "state": "merged",
+    "target_branch": "main"
+  },
+  {
+    "iid": 9999,
+    "title": "Synthetic open MR — excluded",
+    "state": "opened",
+    "target_branch": "main"
+  }
+]

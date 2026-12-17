@@ -1,0 +1,9 @@
+[
+  {
+    "old_path": "backend/src/bm25_shared/ranking.py",
+    "new_path": "backend/src/bm25_shared/ranking.py",
+    "new_file": true,
+    "renamed_file": false,
+    "deleted_file": false
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": 24581,
+    "iid": 1439,
+    "project_id": 100,
+    "title": "fix(broschures): restore documents",
+    "state": "merged",
+    "target_branch": "main"
+  },
+  {
+    "id": 24581,
+    "iid": 7777,
+    "project_id": 100,
+    "title": "fix(example several merged):2 merged to 1 commit",
+    "state": "merged",
+    "target_branch": "main"
+  },
+  {
+    "id": 24582,
+    "iid": 1445,
+    "project_id": 100,
+    "title": "Example unmerged change",
+    "state": "opened",
+    "target_branch": "main"
+  },
+  {
+    "id": 24583,
+    "iid": 1446,
+    "project_id": 100,
+    "title": "Example abandoned change",
+    "state": "closed",
+    "target_branch": "main"
+  }
+]

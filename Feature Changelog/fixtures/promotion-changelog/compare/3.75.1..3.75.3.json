@@ -1,0 +1,31 @@
+{
+  "commits": [
+    {
+      "id": "1111111111111111111111111111111111111111",
+      "title": "fix(ci): Aussteller in cert-renew mit ACM-Organisation vergleichen"
+    },
+    {
+      "id": "2222222222222222222222222222222222222222",
+      "title": "fix(broschures): Merkblätter V0015 und V0017 vorübergehend zurück (Stand A)"
+    },
+    {
+      "id": "3333333333333333333333333333333333333333",
+      "title": "fix(cdk): weitere Träger-Domains für Registrierung in dev freigeben"
+    },
+    {
+      "id": "4444444444444444444444444444444444444444",
+      "title": "fix(ci): additional commit in same MR"
+    },
+    {
+      "id": "5555555555555555555555555555555555555555",
+      "title": "chore(version): 3.75.3 [skip ci]"
+    },
+    {
+      "id": "6666666666666666666666666666666666666666",
+      "title": "chore(deploy): QA Promotion auf 3.75.3"
+    }
+  ],
+  "diffs": [],
+  "compare_timeout": false,
+  "compare_same_ref": false
+}

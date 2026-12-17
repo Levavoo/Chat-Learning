@@ -1,0 +1,8 @@
+[
+  {
+    "iid": 1440,
+    "title": "fix(cdk): weitere Träger-Domains für Registrierung in dev freigeben",
+    "state": "merged",
+    "target_branch": "main"
+  }
+]

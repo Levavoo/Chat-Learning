@@ -1,0 +1,19 @@
+{
+  "commits": [
+    {
+      "id": "aaaaaaaa",
+      "title": "fix: update loader"
+    },
+    {
+      "id": "bbbbbbbb",
+      "title": "fix: frontend layout"
+    },
+    {
+      "id": "cccccccc",
+      "title": "feat: improve ranking"
+    }
+  ],
+  "diffs": [],
+  "compare_timeout": false,
+  "compare_same_ref": false
+}

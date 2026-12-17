@@ -1,0 +1,8 @@
+[
+  {
+    "iid": 1438,
+    "title": "fix(ci): Aussteller in cert-renew mit ACM-Organisation vergleichen",
+    "state": "merged",
+    "target_branch": "main"
+  }
+]

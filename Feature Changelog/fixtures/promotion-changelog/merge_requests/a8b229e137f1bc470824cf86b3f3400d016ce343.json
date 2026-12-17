@@ -1,0 +1,10 @@
+[
+  {
+    "id": 24580,
+    "iid": 1438,
+    "project_id": 100,
+    "title": "fix(ci): certificate renewal",
+    "state": "merged",
+    "target_branch": "main"
+  }
+]

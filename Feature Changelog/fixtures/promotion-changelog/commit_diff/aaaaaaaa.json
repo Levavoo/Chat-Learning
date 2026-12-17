@@ -1,0 +1,16 @@
+[
+  {
+    "old_path": "backend/src/etl/loader.py",
+    "new_path": "backend/src/etl/loader.py",
+    "new_file": false,
+    "renamed_file": false,
+    "deleted_file": false
+  },
+  {
+    "old_path": "README.md",
+    "new_path": "README.md",
+    "new_file": false,
+    "renamed_file": false,
+    "deleted_file": false
+  }
+]
