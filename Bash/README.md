@@ -7,17 +7,19 @@ tags: [bash, scripting]
 
 # Bash for reading CI scripts
 
-Bash is a shell language. Start by finding the command or test that owns an option. In `while IFS= read -r line`, that command is `read`.
+Bash is one shell and has its own scripting language. Start by finding the command or test that owns an option. In `while IFS= read -r line`, that command is `read`.
 
 Use Bash in WSL Ubuntu. Run the examples from the root of this checkout. The Git history exercise needs two commits. The worked examples were checked locally with Bash and jq 1.7. Practice variations are for you to try.
 
 ## Reading order
 
+- [00 · Shell, Bash, terminal and WSL](00-shell-and-bash.md)
 - [01 · Where does $commits get its value?](01-variables-and-functions.md)
 - [02 · Read  -z "$commits"  aloud](02-tests-and-status.md)
 - [03 · How while IFS= read -r line works](03-while-ifs-read.md)
 - [04 · Filter release commits and count the remaining lines](04-pipes-grep-and-counts.md)
 - [05 · From two Git versions to a change list](05-git-inputs.md)
+- [06 · Running, sourcing and exporting](06-running-shell-scripts.md)
 
 ## Quick lookup
 

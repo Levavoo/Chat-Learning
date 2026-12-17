@@ -15,7 +15,13 @@ I wanted a reviewer to see what would change in a promotion without opening ever
 | [10 Dec](10.12.md) | Existing promotion script and Bash helpers | I need the old pins before the script overwrites them. |
 | [11 Dec](11.12.md) | jq, saved responses and MR lookups | An empty result and a failed lookup need different handling. |
 | [14 Dec](14.12.md) | Deduplication, Markdown and Bats | I can test each section before combining the report. |
-| [15 Dec](15.12.md) | Architecture and integration plan | Three mock retrieval functions will need real API calls. |
+| [15 Dec](15.12.md) | [First API comparisons](15.12%20Tests.md) | Three live lookups worked locally. A child Bash needed exported values. |
+| [16 Dec](16.12.md) | Integration and offline tests | Reading two committed pins makes the previous values available after checkout. |
+| [17 Dec](17.12.md) | Rollback and release tests | Different branches can contain identical deployment pins. |
+
+## My daily reference
+
+[WSL workflow](Workflow.md) · [What is a shell?](../Bash/00-shell-and-bash.md) · [Bash, source and export](../Bash/06-running-shell-scripts.md)
 
 ## Working material
 

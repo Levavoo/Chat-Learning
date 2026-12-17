@@ -6,7 +6,7 @@ tags: [bash, curl, promotion-changelog]
 
 # A GitLab GET request for later
 
-I saved this Bash function as a command reference for the API integration. It is a draft. I have yet to verify the credentials or make a successful request with it.
+I saved this Bash function as a command reference for the API integration. This early draft takes a relative endpoint. The [15 December tests](15.12.md) used a later helper taking a full URL. Local reads succeeded, while permissions for the CI token still need confirmation.
 
 ```bash
 # Retrieve JSON from GitLab. Authentication is supplied by the environment.
